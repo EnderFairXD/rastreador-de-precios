@@ -142,21 +142,5 @@
     "Entrega": "ue",
     "Estado": "ok",
     "Última actualización": "2026-12-12T14:34:02+00:00"
-  },
-  {
-    "Articulo": "tygr",
-    "Tienda": "Amazon.es",
-    "Producto": "beyerdynamic TYGR 300 R Auriculares Gaming, abiertos, 32 ohmios, Over-Ear",
-    "Precio": 47.7,
-    "Moneda": "EUR",
-    "PrecioEUR": 47.7,
-    "Envio": null,
-    "EnvioEUR": null,
-    "TotalEUR": null,
-    "Enlace": "https://www.amazon.es/dp/B07XYG56HS",
-    "Disponible": false,
-    "Entrega": "es",
-    "Estado": "obsoleto",
-    "Última actualización": "2026-12-06T05:56:29+00:00"
   }
 ]
