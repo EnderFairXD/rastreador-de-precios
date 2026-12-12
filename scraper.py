@@ -760,23 +760,69 @@ def amazon_ficha(
     if not interesa(nombre, producto):
         raise SinResultados(f"la ficha no es {producto['nombre']}: {nombre[:60]}")
 
-    crudo = re.search(r'"displayPrice"\s*:\s*"([^"]+)"', html) or re.search(
-        r'<span class="a-offscreen">([^<]+)</span>', html
-    )
-    if not crudo:
-        raise LookupError("la ficha se descargó pero no expone precio")
-    texto = crudo.group(1).replace("\xa0", " ").replace("€", "").strip()
-    texto = texto.replace(".", "").replace(",", ".")
-    try:
-        precio = float(re.findall(r"\d+\.?\d*", texto)[0])
-    except (IndexError, ValueError):
-        raise LookupError(f"precio ilegible: {crudo.group(1)!r}")
+    precio = amazon_precio_nuevo(html)
+    if precio is None:
+        # Sin oferta de unidades nuevas no hay nada que comprar de primera mano:
+        # el precio de segunda mano o el de una cuota no sirven de sustituto.
+        raise SinResultados("Amazon no tiene unidades nuevas a la venta ahora mismo")
 
-    agotado = bool(re.search(r"No disponible|Currently unavailable", html, re.I))
     return [
         Oferta(tienda, nombre, precio, "EUR", f"{dominio}/dp/{asin}",
-               disponible=not agotado, articulo=producto["id"])
+               disponible=amazon_disponible(html) is not False, articulo=producto["id"])
     ]
+
+
+def amazon_precio_nuevo(html: str) -> float | None:
+    """Precio de las unidades nuevas en una ficha de Amazon.
+
+    La caja de compra viene en JSON (desktop_buybox_group_N), una entrada por
+    tipo de oferta: NEW, USED... Si existe, manda ella: se toma solo la nueva.
+    Así no se cuela el precio de segunda mano cuando no hay nuevas, que es lo
+    que pasaba al coger el primer "displayPrice" de la página. Sin esa caja se
+    lee el bloque de precio principal, y nunca el primer precio que aparezca:
+    antes que él puede estar la cuota de "Paga en 4"."""
+    decodificador = json.JSONDecoder()
+    hay_caja, nuevas = False, []
+    for m in re.finditer(r'\{"desktop_buybox_group_\d+"', html):
+        try:
+            caja, _ = decodificador.raw_decode(html, m.start())
+        except json.JSONDecodeError:
+            continue
+        hay_caja = True
+        for ofertas in caja.values():
+            for o in ofertas if isinstance(ofertas, list) else []:
+                if isinstance(o, dict) and o.get("buyingOptionType") == "NEW":
+                    valor = o.get("priceAmount")
+                    if isinstance(valor, (int, float)):
+                        nuevas.append(float(valor))
+                    elif (leido := parsear_precio(o.get("displayPrice"))) is not None:
+                        nuevas.append(leido)
+    if hay_caja:
+        return min(nuevas) if nuevas else None
+
+    for bloque in ("corePriceDisplay_desktop_feature_div", "corePrice_feature_div"):
+        inicio = html.find(f'id="{bloque}"')
+        if inicio < 0:
+            continue
+        m = re.search(r'<span class="a-offscreen">([^<]+)</span>', html[inicio:inicio + 6000])
+        if m:
+            valor = parsear_precio(m.group(1))
+            if valor is None:
+                raise LookupError(f"precio ilegible: {m.group(1)!r}")
+            return valor
+    return None
+
+
+def amazon_disponible(html: str) -> bool | None:
+    """Lo que dice el bloque de disponibilidad de la ficha ("En stock", "No
+    disponible por el momento"...), o None si no lo hay. Buscar "No disponible"
+    en toda la página no sirve: aparece en textos de imagen, de cantidades y de
+    scripts aunque el producto esté en stock."""
+    m = re.search(r'id="availability"[^>]*>(.*?)</div>', html, re.S)
+    if not m:
+        return None
+    texto = limpiar(m.group(1)).lower()
+    return not re.search(r"no disponible|no est[aá] disponible|currently unavailable", texto)
 
 
 def ebay_api(cli: Cliente, tienda: str, producto: dict, consulta: str | None = None) -> list[Oferta]:

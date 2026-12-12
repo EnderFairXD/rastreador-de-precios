@@ -230,3 +230,63 @@ def test_conservar_anteriores_los_marca_como_obsoletos_y_no_los_cuenta_como_fres
     assert [d["Estado"] for d in conservadas] == ["obsoleto"]
     assert anteriores[0]["Estado"] == "ok"  # no muta la entrada
     assert scraper.apto_para_aviso(conservadas[0]) is False
+
+
+# --------------------------------------------------------------------------- #
+# Amazon: precio de unidades nuevas y disponibilidad real
+# --------------------------------------------------------------------------- #
+# Fragmentos con la misma estructura que la ficha real de amazon.es: el bloque
+# #availability, la caja de compra en JSON (desktop_buybox_group_1, una entrada
+# por tipo de oferta) y el bloque de precio principal.
+
+TITULO_TYGR = '<span id="productTitle">beyerdynamic TYGR 300 R Auriculares Gaming, Abiertos</span>'
+RUIDO = ('<div class="unavailableExp">Imagen no disponible</div>'
+         '<script>{"unAvailableMsg":"no disponible","currentlyUnavailableMessage":"No disponible por el momento."}</script>')
+PLAZOS = '<div id="option-selection-message"><span class="a-offscreen">40,52€</span> / x4 con Paga en 4</div>'
+
+
+def _caja(*ofertas) -> str:
+    entradas = [{"displayPrice": f"{p:.2f} €".replace(".", ","), "priceAmount": p, "buyingOptionType": t}
+                for p, t in ofertas]
+    return f'<div data-a-state="x">{json.dumps({"desktop_buybox_group_1": entradas})}</div>'
+
+
+def _disponibilidad(texto: str) -> str:
+    return f'<div id="availability" class="a-section"><span class="a-size-medium">{texto}</span></div>'
+
+
+def _amazon(html: str):
+    cli = SimpleNamespace(get=lambda url, **k: SimpleNamespace(text=html))
+    return scraper.amazon_ficha(cli, "Amazon.es", scraper.PRODUCTOS[1], "B07XYG56HS")
+
+
+def test_amazon_en_stock_aunque_la_pagina_diga_no_disponible_en_otros_sitios():
+    [oferta] = _amazon(TITULO_TYGR + RUIDO + _disponibilidad("En stock") + _caja((158.0, "NEW")))
+    assert (oferta.precio, oferta.disponible) == (158.0, True)
+
+
+def test_amazon_solo_con_segunda_mano_no_publica_ese_precio():
+    with pytest.raises(scraper.SinResultados):
+        _amazon(TITULO_TYGR + _disponibilidad("No disponible por el momento.") + _caja((47.70, "USED")))
+
+
+def test_amazon_con_nuevo_y_segunda_mano_toma_el_nuevo():
+    [oferta] = _amazon(TITULO_TYGR + _disponibilidad("En stock") + _caja((47.70, "USED"), (158.0, "NEW")))
+    assert oferta.precio == 158.0
+
+
+def test_amazon_sin_caja_de_compra_ignora_el_pago_a_plazos():
+    principal = ('<div id="corePriceDisplay_desktop_feature_div">'
+                 '<span class="a-price"><span class="a-offscreen">158,00 €</span></span></div>')
+    [oferta] = _amazon(TITULO_TYGR + PLAZOS + _disponibilidad("En stock") + principal)
+    assert oferta.precio == 158.0
+
+
+def test_amazon_agotado_de_verdad_y_sin_precio_no_publica_nada():
+    with pytest.raises(scraper.SinResultados):
+        _amazon(TITULO_TYGR + RUIDO + PLAZOS + _disponibilidad("No disponible por el momento."))
+
+
+def test_amazon_con_precio_pero_marcado_no_disponible_sale_como_sin_stock():
+    [oferta] = _amazon(TITULO_TYGR + _disponibilidad("No disponible por el momento.") + _caja((158.0, "NEW")))
+    assert oferta.disponible is False
