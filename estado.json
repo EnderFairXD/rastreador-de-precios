@@ -1,5 +1,5 @@
 {
-  "ejecutado": "2026-12-17T14:53:35+00:00",
+  "ejecutado": "2026-12-17T20:18:46+00:00",
   "ofertas_publicadas": 8,
   "conservado_sin_cambios": false,
   "temporada": null,
@@ -63,11 +63,11 @@
         },
         {
           "nombre": "Barkham Office Furniture (UK)",
-          "ok": false,
+          "ok": true,
           "omitida": false,
-          "ofertas": 0,
+          "ofertas": 1,
           "tolerante": false,
-          "detalle": "RuntimeError: no se pudo descargar https://barkhamofficefurniture.co.uk/steelcase-gesture-chair-43625-p.asp: HTTP 403"
+          "detalle": null
         },
         {
           "nombre": "Office Logix Shop (reacond. EE. UU.)",
