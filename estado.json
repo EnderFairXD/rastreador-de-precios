@@ -1,5 +1,5 @@
 {
-  "ejecutado": "2026-12-17T04:44:45+00:00",
+  "ejecutado": "2026-12-17T12:14:46+00:00",
   "ofertas_publicadas": 8,
   "conservado_sin_cambios": false,
   "temporada": null,
@@ -126,11 +126,11 @@
         },
         {
           "nombre": "Amazon.es",
-          "ok": true,
+          "ok": false,
           "omitida": false,
           "ofertas": 0,
           "tolerante": true,
-          "detalle": "Amazon no tiene unidades nuevas a la venta ahora mismo"
+          "detalle": "RuntimeError: no se pudo descargar https://www.amazon.es/dp/B07XYG56HS: HTTP 503"
         },
         {
           "nombre": "Beyerdynamic oficial (UE)",
