@@ -13,15 +13,15 @@
     "Disponible": true,
     "Entrega": "es",
     "Estado": "ok",
-    "Última actualización": "2026-12-21T04:03:48+00:00"
+    "Última actualización": "2026-12-21T13:59:07+00:00"
   },
   {
     "Articulo": "gesture",
     "Tienda": "The Office Crowd (reacond. ES)",
     "Producto": "SteelcaseSilla de oficina ergonómica Gesture - Tela gris - Reacondicionada",
-    "Precio": 798.95,
+    "Precio": 797.95,
     "Moneda": "EUR",
-    "PrecioEUR": 798.95,
+    "PrecioEUR": 797.95,
     "Envio": null,
     "EnvioEUR": null,
     "TotalEUR": null,
@@ -29,7 +29,7 @@
     "Disponible": false,
     "Entrega": "importa",
     "Estado": "sin stock",
-    "Última actualización": "2026-12-21T04:03:48+00:00"
+    "Última actualización": "2026-12-21T13:59:07+00:00"
   },
   {
     "Articulo": "gesture",
@@ -45,7 +45,7 @@
     "Disponible": true,
     "Entrega": "no",
     "Estado": "ok",
-    "Última actualización": "2026-12-21T04:03:48+00:00"
+    "Última actualización": "2026-12-21T13:59:07+00:00"
   },
   {
     "Articulo": "gesture",
@@ -61,7 +61,7 @@
     "Disponible": false,
     "Entrega": "no",
     "Estado": "sin stock",
-    "Última actualización": "2026-12-21T04:03:48+00:00"
+    "Última actualización": "2026-12-21T13:59:07+00:00"
   },
   {
     "Articulo": "gesture",
@@ -77,7 +77,7 @@
     "Disponible": false,
     "Entrega": "no",
     "Estado": "sin stock",
-    "Última actualización": "2026-12-21T04:03:48+00:00"
+    "Última actualización": "2026-12-21T13:59:07+00:00"
   },
   {
     "Articulo": "gesture",
@@ -93,23 +93,7 @@
     "Disponible": false,
     "Entrega": "no",
     "Estado": "sin stock",
-    "Última actualización": "2026-12-21T04:03:48+00:00"
-  },
-  {
-    "Articulo": "tygr",
-    "Tienda": "Thomann (DE)",
-    "Producto": "beyerdynamic TYGR 300 R – Thomann España",
-    "Precio": 158.0,
-    "Moneda": "EUR",
-    "PrecioEUR": 158.0,
-    "Envio": null,
-    "EnvioEUR": null,
-    "TotalEUR": null,
-    "Enlace": "https://www.thomann.es/beyerdynamic_tygr_300_r.htm",
-    "Disponible": true,
-    "Entrega": "ue",
-    "Estado": "ok",
-    "Última actualización": "2026-12-21T04:03:59+00:00"
+    "Última actualización": "2026-12-21T13:59:07+00:00"
   },
   {
     "Articulo": "tygr",
@@ -125,6 +109,22 @@
     "Disponible": true,
     "Entrega": "ue",
     "Estado": "ok",
-    "Última actualización": "2026-12-21T04:03:59+00:00"
+    "Última actualización": "2026-12-21T13:59:20+00:00"
+  },
+  {
+    "Articulo": "tygr",
+    "Tienda": "Thomann (DE)",
+    "Producto": "beyerdynamic TYGR 300 R – Thomann España",
+    "Precio": 158.0,
+    "Moneda": "EUR",
+    "PrecioEUR": 158.0,
+    "Envio": null,
+    "EnvioEUR": null,
+    "TotalEUR": null,
+    "Enlace": "https://www.thomann.es/beyerdynamic_tygr_300_r.htm",
+    "Disponible": false,
+    "Entrega": "ue",
+    "Estado": "sin stock",
+    "Última actualización": "2026-12-21T13:59:20+00:00"
   }
 ]
