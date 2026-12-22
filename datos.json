@@ -13,15 +13,15 @@
     "Disponible": true,
     "Entrega": "es",
     "Estado": "ok",
-    "Última actualización": "2026-12-22T13:20:03+00:00"
+    "Última actualización": "2026-12-22T18:47:07+00:00"
   },
   {
     "Articulo": "gesture",
     "Tienda": "The Office Crowd (reacond. ES)",
     "Producto": "SteelcaseSilla de oficina ergonómica Gesture - Tela gris - Reacondicionada",
-    "Precio": 798.95,
+    "Precio": 797.95,
     "Moneda": "EUR",
-    "PrecioEUR": 798.95,
+    "PrecioEUR": 797.95,
     "Envio": null,
     "EnvioEUR": null,
     "TotalEUR": null,
@@ -29,7 +29,7 @@
     "Disponible": false,
     "Entrega": "importa",
     "Estado": "sin stock",
-    "Última actualización": "2026-12-22T13:20:03+00:00"
+    "Última actualización": "2026-12-22T18:47:07+00:00"
   },
   {
     "Articulo": "gesture",
@@ -37,7 +37,7 @@
     "Producto": "Refurbished Steelcase Gesture Task chair",
     "Precio": 480.0,
     "Moneda": "GBP",
-    "PrecioEUR": 573.17,
+    "PrecioEUR": 574.08,
     "Envio": null,
     "EnvioEUR": null,
     "TotalEUR": null,
@@ -45,7 +45,7 @@
     "Disponible": true,
     "Entrega": "no",
     "Estado": "ok",
-    "Última actualización": "2026-12-22T13:20:03+00:00"
+    "Última actualización": "2026-12-22T18:47:07+00:00"
   },
   {
     "Articulo": "gesture",
@@ -53,7 +53,7 @@
     "Producto": "Steelcase Gesture Task chair",
     "Precio": 420.0,
     "Moneda": "GBP",
-    "PrecioEUR": 501.52,
+    "PrecioEUR": 502.32,
     "Envio": null,
     "EnvioEUR": null,
     "TotalEUR": null,
@@ -61,7 +61,7 @@
     "Disponible": false,
     "Entrega": "no",
     "Estado": "sin stock",
-    "Última actualización": "2026-12-22T13:20:03+00:00"
+    "Última actualización": "2026-12-22T18:47:07+00:00"
   },
   {
     "Articulo": "gesture",
@@ -69,7 +69,7 @@
     "Producto": "Steelcase Gesture Task chair – delivery within London M25",
     "Precio": 475.0,
     "Moneda": "GBP",
-    "PrecioEUR": 567.2,
+    "PrecioEUR": 568.1,
     "Envio": null,
     "EnvioEUR": null,
     "TotalEUR": null,
@@ -77,7 +77,7 @@
     "Disponible": false,
     "Entrega": "no",
     "Estado": "sin stock",
-    "Última actualización": "2026-12-22T13:20:03+00:00"
+    "Última actualización": "2026-12-22T18:47:07+00:00"
   },
   {
     "Articulo": "gesture",
@@ -85,7 +85,7 @@
     "Producto": "Steelcase Gesture Chair",
     "Precio": 534.0,
     "Moneda": "GBP",
-    "PrecioEUR": 637.65,
+    "PrecioEUR": 638.66,
     "Envio": null,
     "EnvioEUR": null,
     "TotalEUR": null,
@@ -93,7 +93,23 @@
     "Disponible": false,
     "Entrega": "no",
     "Estado": "sin stock",
-    "Última actualización": "2026-12-22T13:20:03+00:00"
+    "Última actualización": "2026-12-22T18:47:07+00:00"
+  },
+  {
+    "Articulo": "tygr",
+    "Tienda": "Thomann (DE)",
+    "Producto": "beyerdynamic TYGR 300 R – Thomann España",
+    "Precio": 158.0,
+    "Moneda": "EUR",
+    "PrecioEUR": 158.0,
+    "Envio": null,
+    "EnvioEUR": null,
+    "TotalEUR": null,
+    "Enlace": "https://www.thomann.es/beyerdynamic_tygr_300_r.htm",
+    "Disponible": true,
+    "Entrega": "ue",
+    "Estado": "ok",
+    "Última actualización": "2026-12-22T18:47:17+00:00"
   },
   {
     "Articulo": "tygr",
@@ -109,22 +125,6 @@
     "Disponible": true,
     "Entrega": "ue",
     "Estado": "ok",
-    "Última actualización": "2026-12-22T13:20:14+00:00"
-  },
-  {
-    "Articulo": "tygr",
-    "Tienda": "Thomann (DE)",
-    "Producto": "beyerdynamic TYGR 300 R – Thomann España",
-    "Precio": 158.0,
-    "Moneda": "EUR",
-    "PrecioEUR": 158.0,
-    "Envio": null,
-    "EnvioEUR": null,
-    "TotalEUR": null,
-    "Enlace": "https://www.thomann.es/beyerdynamic_tygr_300_r.htm",
-    "Disponible": false,
-    "Entrega": "ue",
-    "Estado": "sin stock",
-    "Última actualización": "2026-12-22T13:20:14+00:00"
+    "Última actualización": "2026-12-22T18:47:17+00:00"
   }
 ]

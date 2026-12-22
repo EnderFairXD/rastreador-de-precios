@@ -1446,10 +1446,11 @@
     },
     {
       "fecha": "2026-12-22",
-      "mejor": 159.0,
-      "tienda": "Beyerdynamic oficial (UE)",
+      "mejor": 158.0,
+      "tienda": "Thomann (DE)",
       "tiendas": {
-        "Beyerdynamic oficial (UE)": 159.0
+        "Beyerdynamic oficial (UE)": 159.0,
+        "Thomann (DE)": 158.0
       }
     }
   ]
