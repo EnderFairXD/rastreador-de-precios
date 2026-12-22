@@ -1,5 +1,5 @@
 {
-  "ejecutado": "2026-12-21T17:36:18+00:00",
+  "ejecutado": "2026-12-22T01:58:16+00:00",
   "ofertas_publicadas": 8,
   "conservado_sin_cambios": false,
   "temporada": "Navidad y Reyes",
@@ -126,11 +126,11 @@
         },
         {
           "nombre": "Amazon.es",
-          "ok": true,
+          "ok": false,
           "omitida": false,
           "ofertas": 0,
           "tolerante": true,
-          "detalle": "Amazon no tiene unidades nuevas a la venta ahora mismo"
+          "detalle": "RuntimeError: Amazon ha devuelto su página de verificación"
         },
         {
           "nombre": "Beyerdynamic oficial (UE)",
