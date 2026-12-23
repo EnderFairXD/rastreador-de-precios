@@ -730,6 +730,14 @@
       "tiendas": {
         "Steelcase Oficial (ES)": 1169.0
       }
+    },
+    {
+      "fecha": "2026-12-23",
+      "mejor": 1169.0,
+      "tienda": "Steelcase Oficial (ES)",
+      "tiendas": {
+        "Steelcase Oficial (ES)": 1169.0
+      }
     }
   ],
   "tygr": [
@@ -1451,6 +1459,15 @@
       "tiendas": {
         "Beyerdynamic oficial (UE)": 159.0,
         "Thomann (DE)": 158.0
+      }
+    },
+    {
+      "fecha": "2026-12-23",
+      "mejor": 158.0,
+      "tienda": "Thomann (DE)",
+      "tiendas": {
+        "Thomann (DE)": 158.0,
+        "Beyerdynamic oficial (UE)": 159.0
       }
     }
   ]
