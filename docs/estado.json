@@ -1,5 +1,5 @@
 {
-  "ejecutado": "2026-12-25T15:29:54+00:00",
+  "ejecutado": "2026-12-25T21:07:43+00:00",
   "ofertas_publicadas": 9,
   "conservado_sin_cambios": false,
   "temporada": "Navidad y Reyes",
@@ -130,7 +130,7 @@
           "omitida": false,
           "ofertas": 0,
           "tolerante": true,
-          "detalle": "RuntimeError: no se pudo descargar https://www.amazon.es/dp/B07XYG56HS: HTTP 503"
+          "detalle": "RuntimeError: Amazon ha devuelto su página de verificación"
         },
         {
           "nombre": "Beyerdynamic oficial (UE)",
