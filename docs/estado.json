@@ -1,5 +1,5 @@
 {
-  "ejecutado": "2026-12-26T19:56:48+00:00",
+  "ejecutado": "2026-12-26T23:26:18+00:00",
   "ofertas_publicadas": 9,
   "conservado_sin_cambios": false,
   "temporada": "Navidad y Reyes",
@@ -63,11 +63,11 @@
         },
         {
           "nombre": "Barkham Office Furniture (UK)",
-          "ok": false,
+          "ok": true,
           "omitida": false,
-          "ofertas": 0,
+          "ofertas": 1,
           "tolerante": false,
-          "detalle": "RuntimeError: no se pudo descargar https://barkhamofficefurniture.co.uk/steelcase-gesture-chair-43625-p.asp: HTTP 403"
+          "detalle": null
         },
         {
           "nombre": "Office Logix Shop (reacond. EE. UU.)",
@@ -130,7 +130,7 @@
           "omitida": false,
           "ofertas": 0,
           "tolerante": true,
-          "detalle": "RuntimeError: Amazon ha devuelto su página de verificación"
+          "detalle": "RuntimeError: no se pudo descargar https://www.amazon.es/dp/B07XYG56HS: HTTP 503"
         },
         {
           "nombre": "Beyerdynamic oficial (UE)",
