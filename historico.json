@@ -792,6 +792,15 @@
         "Office Logix Shop (reacond. EE. UU.)": 1150.59,
         "Steelcase Oficial (ES)": 1169.0
       }
+    },
+    {
+      "fecha": "2026-12-30",
+      "mejor": 1156.64,
+      "tienda": "Office Logix Shop (reacond. EE. UU.)",
+      "tiendas": {
+        "Office Logix Shop (reacond. EE. UU.)": 1156.64,
+        "Steelcase Oficial (ES)": 1169.0
+      }
     }
   ],
   "tygr": [
@@ -1571,6 +1580,15 @@
     },
     {
       "fecha": "2026-12-29",
+      "mejor": 158.0,
+      "tienda": "Thomann (DE)",
+      "tiendas": {
+        "Thomann (DE)": 158.0,
+        "Beyerdynamic oficial (UE)": 159.0
+      }
+    },
+    {
+      "fecha": "2026-12-30",
       "mejor": 158.0,
       "tienda": "Thomann (DE)",
       "tiendas": {
